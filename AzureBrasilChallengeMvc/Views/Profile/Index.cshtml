@@ -1,0 +1,32 @@
+﻿@model AzureBrasilChallengeMvc.Models.UserViewModel
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-person-badge me-2"></i>Detalhes do Perfil</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Nome:</strong> @(Model.DisplayName ?? "N/A")
+                        </li>
+                        <li class="list-group-item">
+                            <strong>E-mail:</strong> @(Model.Email ?? "N/A")
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Cargo:</strong> @(Model.JobTitle ?? "N/A")
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Departamento:</strong> @(Model.Department ?? "N/A")
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-footer text-end bg-light border-top">
+                    <a href="@Url.Action("Index", "Dashboard")" class="btn btn-secondary">Voltar para o Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

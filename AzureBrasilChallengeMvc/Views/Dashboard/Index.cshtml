@@ -1,0 +1,94 @@
+﻿@model AzureBrasilChallengeMvc.Models.UserViewModel
+
+@{
+    var tenantId = ViewData["TenantId"] as string;
+    var currentUser = ViewData["CurrentUser"] as UserViewModel;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-person-circle me-2"></i>Usuário Autenticado</h5>
+                    <a href="@Url.Action("Index", "Profile")" class="btn btn-sm btn-outline-light">Ver Perfil</a>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Nome:</strong> @(currentUser?.DisplayName ?? "N/A")
+                        </li>
+                        <li class="list-group-item">
+                            <strong>E-mail:</strong> @(currentUser?.Email ?? "N/A")
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="bi bi-building me-2"></i>Tenant</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Tenant ID:</strong> @(tenantId ?? "N/A")
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-people me-2"></i>Usuários</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <div id="users-container"></div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-collection me-2"></i>Grupos</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <div id="groups-container"></div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-12 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-shield-exclamation me-2"></i>Tentativas de Login Recentes</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <div id="logins-container"></div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+    <script>
+        loadTenantUsers("#users-container");
+        loadTenantGroups("#groups-container");
+        loadTenantSignInLogs("#logins-container");
+    </script>
+}

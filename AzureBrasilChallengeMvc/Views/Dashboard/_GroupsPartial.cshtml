@@ -1,0 +1,31 @@
+﻿@model IEnumerable<GroupViewModel>
+
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var user in Model.OrderBy(u => u.DisplayName))
+            {
+                <tr>
+                    <td>@(user.DisplayName ?? "N/A")</td>
+                    <td>@(user.Description ?? "N/A")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        <h4 class="alert-heading">Sem Grupos</h4>
+        <p>Não foi possível encontrar nenhum grupo no tenant.</p>
+    </div>
+}

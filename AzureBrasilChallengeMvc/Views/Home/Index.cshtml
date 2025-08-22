@@ -1,0 +1,19 @@
+﻿@{
+ViewData["Title"] = "Bem-vindo";
+Layout = "_Layout";
+}
+
+<div class="login-container">
+    <div class="card card-login text-center">
+        <div class="card-body">
+            <h1 class="login-title">Bem-vindo(a)</h1>
+            <p class="login-subtitle">Faça login para acessar o Dashboard.</p>
+
+            <hr class="my-4">
+
+            <a href="@Url.Action("Login", "Authentication")" class="btn btn-primary btn-lg w-100">
+                <i class="bi bi-microsoft me-2"></i> Entrar com Entra ID
+            </a>
+        </div>
+    </div>
+</div>

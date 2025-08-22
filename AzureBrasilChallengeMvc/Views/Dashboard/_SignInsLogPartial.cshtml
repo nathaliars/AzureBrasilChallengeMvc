@@ -1,0 +1,37 @@
+﻿@model IEnumerable<SignInLogViewModel>
+
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th>Nome Usuário</th>
+                <th>Situação</th>
+                <th>Localização</th>
+                <th>Endereço IP</th>
+                <th>Data</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var user in Model.OrderBy(u => u.CreatedDateTime))
+            {
+                <tr>
+                    <td>@(user.UserDisplayName ?? "N/A")</td>
+                    <td>@(user.Status ?? "N/A")</td>
+                    <td>@(user.Location ?? "N/A")</td>
+                    <td>@(user.IpAddress ?? "N/A")</td>
+                    <td>@(user.CreatedDateTime?.ToString("dd/MM/yyyy HH:mm:ss")  ?? "N/A")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        <h4 class="alert-heading">Sem Tentativas</h4>
+        <p>Não foi possível encontrar nenhuma tentativa de login no tenant.</p>
+    </div>
+}

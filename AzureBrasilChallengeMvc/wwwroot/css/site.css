@@ -1,0 +1,72 @@
+:root {
+    --primary-color: #0078D4;
+    --secondary-color: #333;
+    --background-color: #f3f4f6;
+    --card-bg: #fff;
+    --text-color: #495057;
+}
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.navbar {
+    background-color: var(--card-bg) !important;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.navbar .navbar-brand {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+.container{
+    padding-top: 0.2rem;
+}
+
+.login-container {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.card-login {
+    max-width: 450px;
+    width: 100%;
+    background-color: var(--card-bg);
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+}
+.login-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.login-subtitle {
+    color: #777;
+    margin-bottom: 2rem;
+}
